@@ -1,111 +1,79 @@
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faDesktop, faMobileScreen, faCircleCheck } from '@fortawesome/free-solid-svg-icons';
-import Link from "next/link";
-import Image from "next/image";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faCartShopping, faDesktop, faWindowMaximize } from "@fortawesome/free-solid-svg-icons";
+import { AppPhone, CodeWindow } from "@/components/Mockups";
+
+const web = [
+  { icon: faCartShopping, title: "E-commerce y plataformas B2B", text: "Sistemas transaccionales seguros y escalables." },
+  { icon: faDesktop, title: "SaaS y dashboards", text: "Paneles de administración con analíticas en tiempo real." },
+  { icon: faWindowMaximize, title: "Landing pages corporativas", text: "Diseño enfocado en la conversión y la estética." },
+];
+
+const mobile = [
+  { title: "Apps nativas y multiplataforma", text: "React Native y Flutter." },
+  { title: "Integración de hardware", text: "GPS, cámara, biometría y notificaciones push." },
+  { title: "Publicación en tiendas", text: "App Store y Google Play." },
+];
 
 export default function Servicios() {
   return (
-    <section id="servicios" className="flex flex-col w-full py-24 border-t border-surface-border bg-surface/10">
-      <div className="container mx-auto px-4">
-        
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold mb-6 tracking-tight">
-            Nuestros <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-400">Servicios</span>
-          </h2>
-          <p className="text-muted/90 text-lg md:text-xl max-w-3xl mx-auto leading-relaxed font-light">
-            Soluciones digitales de principio a fin. Nos especializamos en la creación de productos robustos, escalables y visualmente impresionantes.
+    <section id="servicios" className="panel">
+      <div className="wrap">
+        <div className="mx-auto mb-8 max-w-4xl text-center">
+          <h2 className="heading">Nuestros Servicios</h2>
+          <p className="mt-3 text-lg leading-relaxed text-balance text-muted">
+            Soluciones digitales de principio a fin: productos robustos, escalables y visualmente impresionantes.
           </p>
         </div>
 
-        <div className="flex flex-col gap-24">
-          
-          {/* Desarrollo Web */}
-          <div className="flex flex-col lg:flex-row items-center gap-12">
-            <div className="w-full lg:w-1/2">
-              <div className="relative aspect-video rounded-2xl glass overflow-hidden flex items-center justify-center border border-surface-border group">
-                <Image 
-                  src="/img/desarrollo.png?v=2" 
-                  alt="Desarrollo Web a Medida" 
-                  fill
-                  unoptimized={true}
-                  className="object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-              </div>
+        <div className="grid gap-6 lg:grid-cols-2">
+          <article className="flex flex-col overflow-hidden rounded-3xl border-brand md:max-lg:flex-row-reverse xl:flex-row-reverse">
+            <div className="flex h-[190px] shrink-0 justify-center overflow-hidden bg-[radial-gradient(circle_at_70%_40%,rgb(34_228_245/0.22),transparent_70%)] px-6 pt-6 md:max-lg:h-auto md:max-lg:w-[280px] md:max-lg:items-center md:max-lg:justify-start md:max-lg:bg-none md:max-lg:p-0 xl:h-auto xl:w-[210px] xl:items-center xl:justify-start xl:bg-none xl:p-0">
+              <CodeWindow className="h-max w-full max-w-[440px] md:max-lg:w-[300px] md:max-lg:shrink-0 xl:w-[300px] xl:shrink-0" />
             </div>
-            
-            <div className="w-full lg:w-1/2 flex flex-col items-start">
-              <div className="px-4 py-2 bg-accent/10 text-accent rounded-full text-sm font-semibold mb-6">
-                Web Development
-              </div>
-              <h3 className="text-3xl md:text-4xl font-bold mb-6">Desarrollo Web a Medida</h3>
-              <p className="text-muted text-lg mb-8 leading-relaxed">
-                Creamos plataformas web modernas, desde landing pages ultrarrápidas hasta aplicaciones web progresivas (PWAs) complejas. Utilizamos arquitecturas modernas (React, Next.js) que garantizan SEO óptimo, tiempos de carga mínimos y experiencias inmersivas.
+            <div className="flex flex-1 flex-col p-6 md:p-8">
+              <h3 className="text-2xl font-bold tracking-tight">Desarrollo Web a Medida</h3>
+              <p className="mt-2 leading-normal text-muted">
+                Desde landing pages ultrarrápidas hasta aplicaciones web complejas, con React y Next.js.
               </p>
-              
-              <ul className="space-y-4 mb-8">
-                <li className="flex items-start gap-3">
-                  <FontAwesomeIcon icon={faCircleCheck} className="text-accent mt-1 shrink-0" />
-                  <span><strong>E-commerce & Plataformas B2B:</strong> Sistemas transaccionales seguros y escalables.</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <FontAwesomeIcon icon={faCircleCheck} className="text-accent mt-1 shrink-0" />
-                  <span><strong>SaaS & Dashboards:</strong> Paneles de administración con analíticas en tiempo real.</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <FontAwesomeIcon icon={faCircleCheck} className="text-accent mt-1 shrink-0" />
-                  <span><strong>Landing Pages Corporativas:</strong> Diseño enfocado en la conversión y la estética.</span>
-                </li>
+              <ul className="mt-4 mb-5 grid gap-3">
+                {web.map((item) => (
+                  <li key={item.title} className="flex gap-4">
+                    <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-white/7 text-cyan">
+                      <FontAwesomeIcon icon={item.icon} />
+                    </span>
+                    <span className="leading-normal text-muted">
+                      <strong className="block text-white">{item.title}</strong>
+                      {item.text}
+                    </span>
+                  </li>
+                ))}
               </ul>
+              <a href="#contacto" className="btn mt-auto min-h-12 self-start border-brand py-2">
+                Cotizar Proyecto Web
+              </a>
             </div>
-          </div>
+          </article>
 
-          {/* Desarrollo Móvil */}
-          <div className="flex flex-col lg:flex-row-reverse items-center gap-12">
-            <div className="w-full lg:w-1/2">
-              <div className="relative aspect-video rounded-2xl glass overflow-hidden flex items-center justify-center border border-surface-border group">
-                <Image 
-                  src="/img/Dmoviljpg.jpg?v=2" 
-                  alt="Desarrollo de Apps Móviles" 
-                  fill
-                  unoptimized={true}
-                  className="object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-              </div>
+          <article className="flex flex-col overflow-hidden rounded-3xl bg-[linear-gradient(160deg,#0d6775,#3d2a86_55%,#24164f)] md:max-lg:flex-row-reverse xl:flex-row-reverse">
+            <div className="flex h-[190px] shrink-0 justify-center overflow-hidden pt-6 md:max-lg:h-auto md:max-lg:w-[280px] md:max-lg:items-center md:max-lg:pt-0 xl:h-auto xl:w-[236px] xl:items-center xl:pt-0">
+              <AppPhone className="h-max shrink-0 rotate-8 md:max-lg:scale-90 xl:scale-90" />
             </div>
-            
-            <div className="w-full lg:w-1/2 flex flex-col items-start">
-              <div className="px-4 py-2 bg-purple-500/10 text-purple-400 rounded-full text-sm font-semibold mb-6">
-                Mobile Development
-              </div>
-              <h3 className="text-3xl md:text-4xl font-bold mb-6">Desarrollo de Apps Móviles</h3>
-              <p className="text-muted text-lg mb-8 leading-relaxed">
-                Llevamos tu negocio al bolsillo de tus clientes. Construimos aplicaciones nativas y multiplataforma con interfaces fluidas y rendimiento nativo, asegurando una experiencia perfecta tanto en iOS como en Android.
-              </p>
-              
-              <ul className="space-y-4 mb-10">
-                <li className="flex items-start gap-3">
-                  <FontAwesomeIcon icon={faCircleCheck} className="text-purple-400 mt-1 shrink-0" />
-                  <span><strong>Apps Nativas & Cross-Platform:</strong> React Native y Flutter para máxima eficiencia.</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <FontAwesomeIcon icon={faCircleCheck} className="text-purple-400 mt-1 shrink-0" />
-                  <span><strong>Integración de Hardware:</strong> GPS, Cámara, Biometría y notificaciones push.</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <FontAwesomeIcon icon={faCircleCheck} className="text-purple-400 mt-1 shrink-0" />
-                  <span><strong>Publicación en Tiendas:</strong> Gestión completa en App Store y Google Play.</span>
-                </li>
+            <div className="relative flex flex-1 flex-col p-6 max-md:bg-[#1c1240] lg:max-xl:bg-[#1c1240] md:p-8 xl:pr-2">
+              <h3 className="text-2xl font-bold tracking-tight">Desarrollo de Apps Móviles</h3>
+              <p className="mt-2 leading-normal text-[#dfe2f3]">Tu negocio en el bolsillo de tus clientes, en iOS y Android.</p>
+              <ul className="mt-4 mb-5 grid gap-3">
+                {mobile.map((item) => (
+                  <li key={item.title} className="leading-normal text-[#dfe2f3]">
+                    <strong className="block text-white">{item.title}</strong>
+                    {item.text}
+                  </li>
+                ))}
               </ul>
-              
-              <Link 
-                href="#contacto" 
-                className="px-6 py-3 bg-surface hover:bg-surface-hover text-foreground font-semibold rounded border border-surface-border transition-colors flex items-center gap-2"
-              >
-                Cotizar Proyecto Móvil <FontAwesomeIcon icon={faMobileScreen} />
-              </Link>
+              <a href="#contacto" className="btn mt-auto min-h-12 self-start bg-white py-2 text-ink">
+                Cotizar Proyecto Móvil
+              </a>
             </div>
-          </div>
-          
+          </article>
         </div>
       </div>
     </section>

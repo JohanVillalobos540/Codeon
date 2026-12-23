@@ -1,49 +1,156 @@
 @import "tailwindcss";
 
 @theme {
-  --color-accent: #e2e8f0; /* Ice White */
-  --color-accent-hover: #cbd5e1; /* Slightly darker grey for hover */
-  --color-accent-glow: rgba(226, 232, 240, 0.15);
-  
-  --color-background: #000000; /* Absolute Black */
-  --color-foreground: #ffffff; /* Pure White */
-  --color-muted: #a1a1aa; /* Zinc 400 */
-  
-  --color-surface: #152242; /* Space Indigo touches */
-  --color-surface-hover: #1D2F58;
-  --color-surface-border: #27272a; /* Zinc 800 for subtle borders */
+  --color-canvas: #07070c;
+  --color-card: #0e0f17;
+  --color-field: #12131c;
+  --color-ink: #07070c;
+  --color-cyan: #22e4f5;
+  --color-violet: #a96bf2;
+  --color-muted: #a3aec2;
+  --color-line: rgb(255 255 255 / 0.1);
+  --color-whatsapp: #25d366;
+  --color-danger: #ff8a8a;
 
-  --font-sans: var(--font-inter), sans-serif;
-  
-  --animate-marquee: marquee 25s linear infinite;
-}
+  --font-sans: var(--font-jakarta), sans-serif;
 
-:root {
-  --background: #000000;
-  --foreground: #ffffff;
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-orbit: orbit 14s linear infinite;
+  --animate-float: float 7s ease-in-out infinite;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 72px;
+}
+
+html:has(dialog[open]) {
+  overflow: hidden;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--color-canvas);
+  color: #fff;
   font-family: var(--font-sans);
 }
 
-.glass {
-  background: rgba(255, 255, 255, 0.02);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+:focus-visible {
+  outline: 2px solid var(--color-cyan);
+  outline-offset: 3px;
+}
+
+@utility wrap {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+/* Sección que ocupa la pantalla bajo el menú, con su contenido centrado */
+@utility panel {
+  padding-block: 72px;
+  @media (width >= 64rem) {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: min(100svh - 72px, 960px);
+    padding-block: 36px;
+  }
+}
+
+@custom-variant short (@media (max-height: 500px));
+
+@utility bg-brand {
+  background-image: linear-gradient(100deg, var(--color-cyan), var(--color-violet));
+}
+
+@utility text-brand {
+  background-image: linear-gradient(100deg, var(--color-cyan), var(--color-violet));
+  background-clip: text;
+  color: transparent;
+}
+
+/* Borde en degradado sobre superficie oscura */
+@utility border-brand {
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(var(--color-card), var(--color-card)) padding-box,
+    linear-gradient(135deg, var(--color-cyan), var(--color-violet)) border-box;
+}
+
+@utility btn {
+  display: inline-flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 999px;
+  padding: 12px 28px;
+  font-weight: 700;
+  transition: filter 200ms, box-shadow 200ms, transform 200ms;
+  &:hover {
+    filter: brightness(1.12);
+  }
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+@utility heading {
+  font-size: clamp(1.875rem, 1.2rem + 2.6vw, 2.875rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+@utility field {
+  width: 100%;
+  min-height: 52px;
+  border-radius: 14px;
+  border: 1px solid rgb(255 255 255 / 0.42);
+  background: var(--color-field);
+  padding: 13px 16px;
+  color: #fff;
+  &::placeholder {
+    color: #8994a8;
+  }
+  &:focus {
+    border-color: var(--color-cyan);
+    outline: 1px solid var(--color-cyan);
+    outline-offset: 0;
+  }
+  &[aria-invalid="true"] {
+    border-color: var(--color-danger);
+  }
 }
 
 @keyframes marquee {
-  0% {
-    transform: translateX(0%);
-  }
-  100% {
+  to {
     transform: translateX(-50%);
+  }
+}
+
+@keyframes orbit {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+@keyframes float {
+  50% {
+    translate: 0 -10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }
